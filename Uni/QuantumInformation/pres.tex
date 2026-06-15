@@ -125,5 +125,24 @@ wird zu
 Superposition von entweder 2 Photonen oben oder unten. Letzter Strahleiter bewirkt
 \begin{align*}
     \ket{\Phi} = \alpha\gamma\ket{0101} + \alpha\delta\ket{0110} + \beta\gamma\ket{1001} -\beta\delta\ket{1010}
+\end{align*}\\
+\subsection{Hong-Ou-Mandel Effekt}
+50:50 (unitäre) Strahlteiler Transformation gegeben mit
+\begin{align*}
+    U = e^{\frac{1}{2}\theta(a^\dagger b - ab^\dagger)}
+\end{align*}
+wobei $a$ und $b$ die Eingangsmoden der beiden Photonen sind. Die Ausgangsmoden transformieren sich wie folgt:
+\begin{align*}
+    a' \rightarrow U^\dagger\,a\,U &= \frac{a+b}{\sqrt{2}}\\
+    b' \rightarrow U^\dagger\,b\,U &= \frac{a-b}{\sqrt{2}}
+\end{align*}
+Danach folgt mit Anwendung eines Eingangszustands $\ket{1,1}$, welcher einfach zwei separate, jedoch identische Photonen, beschreibt
+nach der Strahlteilertransformation
+\begin{align*}
+    U\ket{1,1} &= U a^\dagger b^\dagger\ket{0,0} \\
+    &= U a^\dagger U^\dagger U b^\dagger U^\dagger U\ket{0,0}\\
+    &= a'^\dagger b'^\dagger U\ket{0,0}\\
+    &=(\frac{a^\dagger+b^\dagger}{\sqrt{2}})(\frac{a^\dagger-b^\dagger}{\sqrt{2}})\ket{0,0}\\
+    &=\frac{\ket{2,0} -\ket{0,2}}{\sqrt{2}}
 \end{align*}
 \end{document}
