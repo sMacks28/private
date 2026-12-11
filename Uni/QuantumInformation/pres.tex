@@ -2,13 +2,37 @@
 \usepackage{geometry}
 \usepackage{braket}
 \usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[backend=biber, style=numeric]{biblatex}
+
+\addbibresource{lit.bib}
 \geometry{margin=1in}
 
-\title{Quantencomputer basierend auf photonischen Qubits}
-\author{Maximilian Nidens}
-
 \begin{document}
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    {\Large Seminar: Quanteninformationen - Entwicklung, Protokolle, Technologien} \\
+    \vspace{0.5cm}
+    {\Large Dozent: Prof. Dr. Gerhard Birkl} \\
+    
+    \vspace{4cm}
+    
+    {\Huge \bfseries Quantencomputer auf Basis photonischer Qubits} \\
+    
+    \vspace{4cm}
+    
+    {\Large Maximilian Nidens} \\
+    
+    \vfill
+    
+    {\large \today}
+\end{titlepage}
 \section{Kriterien von DiVincenzo}
+Die Kriterien von DiVincenzo \cite{DiVincenzo_2000} bieten eine kurze Zusammenfassung, welche Eigenschaften notwendig sind, um ein physikalisches System
+zu einem funktionierenden Quantencomputer zu machen. Ohne alle Kriterien zu einem Gewissen Grad erfüllt zu haben, ist es nicht
+möglich einen Quantencomputer zu konstruieren.
 \subsection{Skalierbares physikalisches System mit wohl charakterisierbaren qubits}
 Zu beginn benötigt man "einfach" ein quantenmechanisches System mit zwei Zuständen. Einfache Beispiele dafür wären der
 Grundzustand und erster angeregter Zustand eines Spin-1/2-Teilchens oder in unserem Fall die vertikale und horizontale
@@ -47,10 +71,20 @@ die benötigt wird um einen generischen Zustand $\ket{\psi} = a\ket{0} + b\ket{1
 wird durch den quantenmechanischen Dichteoperator $\rho$ beschrieben. Für reine quantenmechanische Zustände gilt $\rho^2 = \rho$
 und wir können den Zustand als Zustandsvektor $\ket{\psi}$ schreiben, welcher auch als verschränkter Zustand auftauchen kann. Für reine
 Zustände liegt die maximale Information vor, da alle weiteren Zustände mit $e^{i\phi}\ket{\psi}$ denselben Zustand beschreiben.
-Für gemischte Zustände lässt sich kein Zustandsvektor, weshalb auch keine Phasenbeziehung zwischen verschiedenen einzelnen Zuständen
+Für gemischte Zustände lässt sich kein Zustandsvektor schreiben, weshalb auch keine Phasenbeziehung zwischen verschiedenen einzelnen Zuständen
 (Qubits) besteht. Es ist keine Superposition, noch Verschränkung möglich, weshalb gemischte Zustände für Quantencomputer völlig
 nutzlos sind. Wenn nun die Dekohärenzzeit die Zeit angibt, nach welcher ein reiner Zustand in einen gemischten übergeht, ist
-es von Vorteil diese möglichst lang zu halten, da sonst zwischen Gatter-Operationen die Information verloren gehen kann.
+es von Vorteil diese möglichst lang zu halten, da sonst zwischen Gatter-Operationen die Information verloren gehen kann. In \ref{decoherence}
+ist das Konzept der Kohärenz veranschaulicht. Dabei kann man erkennen, dass für die erhaltene Kohärenz die Phaseninformation erhalten
+bleibt, wobei hingegen die Dekohärenz eine Wechselwirkung mit der Umgebung erfährt, wodurch die Phaseninformation verloren geht. Dadurch
+wird das Qubits effektiv unbrauchbar, wie bereits zuvor beschrieben.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{decoherence.PNG}
+    \caption{Illustration von Phasenkohärenz und Dekohärenz \cite{Raghavan_2026}. Letzteres wird im unteren Teil der Abbildung gezeigt. Der blaue Kreis
+    soll die Wechselwirkung mit der Umgebung darstellen, wobei dadurch die Phaseninformation verloren geht.}
+    \label{decoherence}
+\end{figure}
 \subsection{Universelle Menge an Quantengattern}
 Um Quantenzustände zu funktionierenden Quantencomputern zu machen braucht man logischerweise auch Gatter-Operationen um 
 Quantenalgorithmen technisch überhaupt erst möglich zu machen. Solche werden durch eine Abfolge an unitären Operationen erzeugt
@@ -69,17 +103,72 @@ eines Zustands bspw. $\rho = p\ket{0} + (1-p)\ket{1} + \alpha\ket{0}\bra{1} + \a
 Wahrscheinlichkeit von $p$ Zustand "0" und mit der Wahrscheinlichkeit $1-p$ "1" ausgelesen werden. Und das alles unabhängig von 
 $\alpha$, anderen Parametern des Systems, ohne andere Qubits zu verändern und auf Einflüsse von anderen Qubits zu reagieren.
 Das letzte Kriterium scheint besonders streng zu sein, ist jedoch essentiell für einen funktionierenden Computer im allgemeinen.
+\subsection{Review: Verschränkung}
+Um Qubits miteinander wechselwirken zu lassen, ist die Verschränkung zweier Qubits essentiell. Um das zu realisieren ist die sogenannte
+Bell Basis wichtig:
+\begin{align*}
+    &\ket{\Phi^+} = \frac{1}{\sqrt{2}}(\ket{0}_A\ket{0}_B+\ket{1}_A\ket{1}_B)\\
+    &\ket{\Phi^-} = \frac{1}{\sqrt{2}}(\ket{0}_A\ket{0}_B-\ket{1}_A\ket{1}_B)\\
+    &\ket{\Psi^+} = \frac{1}{\sqrt{2}}(\ket{0}_A\ket{1}_B+\ket{1}_A\ket{0}_B)\\
+    &\ket{\Psi^-} = \frac{1}{\sqrt{2}}(\ket{0}_A\ket{1}_B-\ket{1}_A\ket{0}_B)\\
+\end{align*}
+Diese Zustände bilden ein vollständiges System an nicht separablen Zuständen, das heißt bspw. für die Zustandsvektoren $\ket{\psi}_A$
+und $\ket{\psi}_B$, die in den Hilberträumen $\mathcal{H} = \mathcal{H}_A \otimes \mathcal{H}_B$ leben, lässt sich keiner dieser
+Zustände als solches Produkt $\ket{X} = \ket{\psi}_A \otimes \ket{\psi}_B$. Demnach sind alle diese Zustände nicht separabel und
+nach definition verschränkte Zustände. Wenn wir also zwei Qubits verschränken wollen müssen wir einen nicht-separablen Zustand 
+erzeugen.
+\newpage
+\section{Photonen als Qubits}
+In diesem Abschnitt beschäftigen wir uns zunächst mit dem allgemeinen Konzept eines Qubits und gehen danach über zu der konkreten
+Darstellung photonischer Qubits.
 \subsection{Was ist ein Qubit?}
-$(\ket{0}, \ket{1})$\\
-$(\ket{00}, \ket{01}, \ket{10}, \ket{11})$\\
-$(\ket{000}, \ket{001}, ..., \ket{111})$\\
+Ein Qubit wird durch eine Superposition von zwei wohlunterscheidbaren Zustände charakerisiert. Beispielsweise durch die
+Spin-Konfiguration eines Fermions oder die Polarisationszustände eines Photons. Das heißt jedoch: Sowohl für klassische Bits 
+als auch Qubits ergeben sich rein kombinatorisch $2^N$ Zustände. N steht hier für die Anzahl der (Qu-)bits.
+\begin{align*}
+    \text{1 Qubit = 2 Zustände}\quad&(\ket{0}, \ket{1})\\
+    \text{2 Qubits = 4 Zustände}\quad&(\ket{00}, \ket{01}, \ket{10}, \ket{11})\\
+    \text{3 Qubits = 8 Zustände}\quad&(\ket{000}, \ket{001}, ..., \ket{111})\\
+\end{align*}
+Warum sind Quantencomputer
+dann "besser" oder überhaupt anders bezüglich der Rechenstärke gegenüber klassischen Computern? Da sich das Qubit nie in einem
+festen Zustand befindet, namentlich die Superposition, können wir Rechenoperationen auf dem gesamten Zustandsraum ausführen. Das 
+heißt ein Operator wirkt auf alle $2^N$ Zustände gleichzeitig und somit rechnen Quantencomputer auch auf dem gesamten Zustandsraum.
+Anstatt also jegliche Kombination der Bitabfolgen einzeln durchzugehen, wie es eben ein klassischer Computer macht, rechnet ein
+Quantencomputer mit allen möglichen Bitabfolgen gleichzeitig. Man könnte sich jetzt fragen, was es nützt alle möglichen Berechnungen
+durchzuführen wenn wir doch am Ende nur ein richtiges Ergebnis benötigen. Das richtige Ergebnis zu produzieren, funktioniert
+dann durch gezielte Nutzung von konstruktiver und destruktiver Interferenz gewisser Pfade. Wir manipulieren also diese Pfade die ein
+falsches Ergebnis liefern so, dass sie sich gegenseitig mit destruktiver Interferenz auslöschen. Auf der anderen Seite verstärken
+wir die korrekten Pfade mittels konstruktiver Interferenz. So können wir mehrere Pfade gleichzeitig berechnen und die falschen
+automatisch rausfiltern. 
 \subsection{Kodierung}
-Polarisationskodierung
-$\ket{H} := \ket{0}$ \& $\ket{V} := \ket{1}$\\
-Dual-Rail-Kodierung
-$\ket{0}\quad$/$\quad\ket{1}$
+Die Kodierung von photonischen Qubits gestaltet sich schwierig. Zuvor wurde bereits die Polarisationskodierung angesprochen,
+bei der die beiden Polarisationszustände (vertikal \& horizontal, siehe \ref{polarisationcode}) von Photonen benutzt werden. Das ist zwar sehr anschaulich, ist in
+der Praxis aber schwer umsetzbar, da eine perfekte Polarisation notwendig ist um das Qubits rein zu halten. 
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{polarisationcode.PNG}
+    \label{polarisationcode}
+    \caption{Illustration der unterscheidbaren Polarisationszustände eines Photons \cite{O_Brien_2007}.}
+\end{figure}
+Außerdem reagieren
+die verschiedensten Bauelemente unterschiedlich auf gewisse Polarisation, weshalb man in der Praxis eher davon abrät. Eine 
+andere Möglichkeit wäre die sogenannte "Dual-Rail"-Kodierung. Dabei benötigt man lediglich einen 50:50 Strahlteiler und einen
+Wellenleiter (meist optische Faser), um das Photon auch führen zu können. Dabei beschreibt der obere Wellenleiter den Zustand
+$\ket{0}$ und der untere den Zustand $\ket{1}$. Wenn das Photon in einen der beiden Wellenleiter durch den Strahlteiler geschickt 
+wird, entsteht eine Superposition beider Pfade, da das Photon zu 50\% entweder reflektiert oder transmittiert wird. Der reflektive
+Anteil entspricht dann dem oberen Wellenleiter und vive verca. In \ref{beamsplitter} erkennt man die Kodierung mithilfe des Strahlteilers
+und einem oberen sowie unterem Wellenleiter. Verschiedenste Verhältnisse von Strahlteilern können auch für unterschiedlichsten
+Anwendungen verwendet werden, wie wir später bei den logischen Gattern noch sehen werden.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{beam_splitter.PNG}
+    \caption{Darstellung einer Dual-Rail Kodierung mit einem 50:50 Strahleiter\cite{O_Brien_2007}.}
+    \label{beamsplitter}
+\end{figure} 
 \subsection{Hadamard Transformation}
-Eine Hadamard Transformation in der Dual-Rail repräsentation überführt ein photonisches Qubit in einem Wellenleiter in eine
+Mathematisch gesehen ist die Anwendung eines solchen Strahlteilers eine Hadamard-Transformation.
+Diese Hadamard-Transformation überführt also in der Dual-Rail repräsentation ein photon in einem Wellenleiter in eine
 Superposition beider Wellenleiter:\\
 \begin{align*}
     H\ket{0} = \frac{\ket{0} + \ket{1}}{\sqrt{2}}\\
@@ -93,11 +182,57 @@ mit
     1 & -1
     \end{pmatrix}
 \end{align*}
-\subsection{Cross-Kerr}
-$\chi^{(3)}\approx$10$^{-22}\,$m$^2\,$V$^{-2}$
+\subsection{Wechselwirkung: Cross-Kerr}
+Nun wissen wir, wie man photonen in Qubits umwandelt. Einzelne Qubits bringen einem Quantencomputer jedoch nichts, da wir wie
+bei einem klassischen Computer mehrere Bits benötigen um mit Bitabfolgen rechnen zu können. Das heißt konkret für Qubits: Wir 
+möchten diese \textit{verschränken}. Das konkrete Ziel dabei ist, eine Wechselwirkung zu erzeugen die beide Qubits in einen nicht-separablen
+Zustand überführt. Das Problem dabei: Photonen wechselwirken nicht fundamental miteinander. \\
+Wir können jedoch indirekte Wechselwirkung erzwingen in dem wir zwei Photonen durch ein nicht-lineares Medium schicken. Dieses hat die
+Eigenschaft dessen Brechungsindex zu ändern, sobald ein Photon eintritt. Das ist der sogenannte Kerr-Effekt. Man kann das ganze noch erweitern,
+in dem wir zunächst ein Photon reinschicken und das zweite Photon danach, sodass sie sich quasi kreuzen. Dabei beeinflusst das zweite
+Photon dann über die Änderung des Brechungsindex die Phase des anderen Photons. Somit haben wir eine Phasenbeziehung zweier Photonen
+erzeugt, was auch zu den nicht-separablen Zuständen zählt. In \ref{crosskerr} kann man einen solchen Aufbau sehen. Photon \textit{a}
+und \textit{b} werden zunächst jeweils durch einen Strahleiter geschickt, um sie in eine Superposition zu präparieren. Danach 
+werden jeweils ein Wellenleiter Anteil des Qubits durch das Medium geschickt, in welchem die Phasenbeziehung erzeugt wird. Werden
+die Pfade wieder zusammengeführt, haben wir \textit{a} und \textit{b} miteinander verschränkt. Das einzige Problem bei diesen Medien ist,
+dass sie leider sehr schwach sind. Wir bräuchten also entweder eine extrem hohe Feldstärke oder besser Cross-Kerr-Medien. Beides
+ist bis jetzt nicht erreicht, daher müssen wir uns eine andere Methode der Verschränkung anschauen.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{crosskerr.PNG}
+    \caption{Veranschaulichung des Aufbaus einer Verschränkung zweier photonischer Qubits mithilfe eines Cross-Kerr-Mediums \cite{Kok_2007}.}
+    \label{crosskerr}
+\end{figure}
 \subsection{CNOT-Logik}
-$\ket{0}_T$ / $\ket{1}_T$ $\rightarrow$ $\ket{1}_T$ / $\ket{0}_T$
+Eine bessere alternative zur Verschränkung wäre durch logische Operatrionen wie das \textit{CNOT-Gate} (Controlled-NOT Gate). Das Schaltsymbol und die logische
+Tabelle sind in \ref{CNOT} dargestellt.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{CNOTgate.PNG}
+    \caption{Das logische Schaltzeichen und die logische Tabelle eines CNOT-Gates \cite{doi:10.1049/iet-cds.2010.0108}.}
+    \label{CNOT}
+\end{figure}
+Hier kann man direkt erkennen, dass es sich erstmal um zwei Qubits (\textit{Control} \& \textit{Target}) handelt. In der logischen
+Tabelle kann man außerdem beobachten, dass sich das Control-Qubit niemals ändert und das Target-Qubits nur wenn das Control-Qubit
+"1" ist. Hier darf man aber nicht vergessen, dass beide Qubits natürlich Superpositionen von "0" und "1" sind, weshalb hier die Anteile
+dieser Pfade gemeint sind und nicht der Zustand an sich. Wir haben hier also wieder eine Phasenbeziehung zwischen Control- und
+Target-Qubits erzeugt in dem wir kontrolliert die Pfade manipulieren.\\
+Physikalisch lässt sich das durch eine geschickte Anordnung von Strahlteilern erzeugen, die zusammen ein Mach-Zehnder-Interferometer
+aufbauen. In \ref{CNOTM} kann man einen solchen Aufbau betrachten.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{machzehnderCNOT.PNG}
+    \caption{Strahlteiler Anordnung, welche ein Mach-Zehnder-Interferometer aufbauen. Dadurch wird eine Phasenverschiebung
+    von $\pi$ erzeugt.}
+    \label{CNOTM}
+\end{figure}
+Dort befinden sich mehrere Strahleiter mit verschiedenen Verhätlnissen. Hierbei bilden die Wellenleiter von "C" das Control-Qubit,
+von "T" das Target-Qubit und die beiden "V" sind die Vakuum Wellenleiter die als Referenzzustände benötigt werden. Die Verhältnisse
+wurden hier so gewählt, dass Pfade die eine Phasenverschiebung von $\pi$ erzeugen wenn das Control-Qubit "1" ist verstärkt werden
+und alle anderen sich destruktiv ausslöschen. Man beachte, dass für den "0"-Anteil im Control-Qubit, der restliche Aufbau ein 
+balanciertes Mach-Zehnder-Interferometer bildet, wodurch effektiv nichts passiert. 
 \subsection{CZ-Gate}
+<<<<<<< HEAD
 2-Qubit-Zustand
 \begin{align*}
     \left(\frac{\ket{0} + \ket{1}}{\sqrt{2}}\right)\otimes\left(\frac{\ket{0} + \ket{1}}{\sqrt{2}}\right)\\
@@ -145,4 +280,71 @@ nach der Strahlteilertransformation
     &=(\frac{a^\dagger+b^\dagger}{\sqrt{2}})(\frac{a^\dagger-b^\dagger}{\sqrt{2}})\ket{0,0}\\
     &=\frac{\ket{2,0} -\ket{0,2}}{\sqrt{2}}
 \end{align*}
+=======
+Die Funktionweise des CZ-Gate (Controlled-Phase Gate) ist ähnlich zu der des CNOT, wobei wir hier lediglich eine Phasenverschiebung
+erzeugen wenn sowohl Control- als auch Target-Qubit "1" sind. Hier nutzt man auch gezielte Interferenz der Pfade um dieses Ergebnis
+zu erzeugen. Der experimentelle Aufbau ist jedoch deutlich komplizierter und sprengt den Rahmen dieser Ausarbeitung.
+\newpage
+\section{Hardware}
+In diesem Abschnitt werden nun die wichtigsten Hardware komponenten eines photonische Quantencomputers vorgstellt.
+\subsection{Wellenleiter}
+Es wurde immer wieder von Wellenleitern geredet. Wie werden diese jedoch letztendlich realisiert? Dazu schauen wir uns \ref{waveguide} an.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{waveguide.PNG}
+    \caption{Querschnitt eines Wellenleiters. Links erkennt man den materiellen Aufbau und rechts die Intensitätsverteilung des Lichts\cite{doi:10.1049/iet-cds.2010.0108}.}
+    \label{waveguide}
+\end{figure}
+Links erkennt man den Querschnitt eines Wellenleiters. Das ganze wird auf einem Silizium Wafer gefertigt. Das eigentliche Material
+in dem das Photon letztendlich geführt wird ist aus Quarz. Hier wird das Photon an den Außenwänden total reflektiert, wie es auch für
+gewöhnliche Glasfaser gemacht wird. Zusätzlich befinden sich am Wellenleiter selbst eine Metallschicht die erhitzt werden kann, wodurch
+wir eine thermooptische Phasenverschiebung erzeugen können. In gewissen Aufbauten kann dies sehr nützlich sein. Auf der rechten Seite
+erkennt man die Intensitätsverteilung des Lichts innerhalb des Wellenleiters. Hier erkennt man gut, dass die höchste Intensität
+an den inneren Wänden des eigentlichen Wellenleiters ist, was sich mit der Totalreflexion erklären lässt.
+\subsection{SPDC}
+Mithilfe der Methode "Spontaneous parametric down conversion" lassen reine Photonenpaare erzeugen. Hierbei wird monochromatisches Licht
+auf einen spezielle Kristall gerichtet. Dieser ist doppelbrechend, was dazu führt das einzelne Photonen in zwei zerfallen die 
+genau die Energie-, Impuls- und Phasenbeziehung des ursprünglichen Photons erfüllen. Diese sind dann erstmal verschränkt. Da dieser
+Prozess aber rein stochastischer Natur ist es wichtig zu überprüfen, ob überhaupt ein verschränktes paar erzeugt wurde. Das lässt sich durch
+das sogenannte \textit{Heralding} bewerkstelligen. Dazu schauen wir uns folgenden Versuchsaufbau an \ref{SPDC}.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{SPDC.PNG}
+    \caption{Versuchsaufbau des Heralding mittels SPDC \cite{Couteau_2018}.}
+    \label{SPDC}
+\end{figure}
+Hier wird der Laser nochmals durch optische Elemente geführt bevor er letztendlich auf den, in diesem Fall "PPKTP", Kristall trifft.
+Wenn der Prozess des SPDC ein verschränktes Photonenpaar erzeugt werden diese weiter in einen polarisierten Strahlteiler geführt. 
+Da das Photonenpaar wegen der Doppelbrechung jeweils horizontal und vertikal polarisiert ist, wird die eine polarisierte Art
+entweder reflektiert oder transmittiert und vice versa. Der Detektor "i" wird so ausgerichtet, dass er nur photonen in einem bestimmten
+Winkel detektieren kann. Das ist notwendig, da das Photonenpaar eine Phasenbeziehung zu einander hat wodurch wir genau sagen können
+in welchem Winkel zum Strahlteiler jedes Photon nimmt. Wenn nun so ein Photon in diesem gewissen Winkel detektiert wird, können wir
+genau sagen, dass das Paar verschränkt war. Das eine Photon handelt als quasi als Türsteher, der uns genau sagt ob das nachfolgende Photon mit 
+jenem verschränkt war.\\
+Leider wird natürlich durch den Messprozess diese Verschränkung gerade aufgehoben und die Gesamtzustandswellenfunktion kollabiert.
+Dieser Prozess kann trotzdem genutzt werden, um perfekt reine Photonen zu erzeugen die wir dann in Qubits verwandeln können. Das heißt,
+dass dieser Prozess nur für die Produktion reiner Photonen genutzt wird.
+\newpage
+\section{Einschätzung der DiVincenzo Kriterien und Fazit}
+Alle Kriterien sind für Quantencomputer auf Basis photonischer Qubits weitestgehend erfüllt, weshalb solche sich realisieren lassen.
+Ein skalierbares aus Qubits ist sehr gut realisiert, da wir relativ viele Photonen als Qubits mittels den Wellenleitern auf
+einem Chip speichern können. Wir verfügen auch über ein gewisses Ensemble an linearen optischen Elementen, wobei wir hier auch 
+keine Begrenzung beachten müssen. Dies lässt sich bspw. gut mit Fotolithographie auf einem Chip erzeugen.\\
+Die Initialiserung mit einem Referenzzustand ist relativ zugänglich, da wir photonische Qubits über den SPDC-Prozess rein erzeugen
+können und der Vakuumzustand (kein Photon) dann meist als Referenzzustand angenommen wird. Das einzige Problem hierbei wäre, dass
+SPDC ein stochastischer Prozess ist und wir keine richtige Kontrolle darüber haben wann ein reines Photon erzeugt wird. Nur die
+Überprüfung durch Heralding lässt es zu einer funktionierenden Methode werden.\\
+Da die Dekohärenzzeit bei photonen sowieso schon extrem hoch ist, braucht man sich hier keine Gedanken darüber zu machen, dass diese
+jetzt größer als die Gatterzeit ist. Dieser Punkt ist sehr gut erfüllt.
+Mit den CNOT- und CZ-Gattern haben wir eine gute Basis an logischen Operatoren, mit denen wir Verschränkungen und Wechselwirkungen
+mehrere photonischer Qubits realisieren können. Die Cluster-Zustände wurden in dieser Ausarbeitung nicht angesprochen, sind aber dennoch eine gute 
+Möglichkeit Wechselwirkungen zu erzeugen. Für mehr Informationen zu diesem Thema verweise ich auf \cite{O_Brien_2007}.\\
+Letztendlich müssen die Qubits auch noch ausgelesen werden, da eine Operation ohne Kenntnis des Endzustands völlig nutzlos ist.
+Das lässt sich durch Ein-Photon-Detektoren bewerkstelligen. Diese funktionieren zwar, aber nur bis zu einem gewissen Grad. Dieses
+Kriterium wäre also auch noch ausbaufähig.\\
+Es lässt sich sagen, dass Quantencomputer auf Basis photonischer Qubits realisierbar sind, aber bei der Initialisierung durch
+SPDC und Auslesung durch Ein-Photon-Detektoren noch Forschung betrieben werden muss, um diese auch kommerziel nutzbar zu machen.
+\newpage
+\printbibliography
+>>>>>>> 9b3fc80da8dd5958e0c9a796a57a444197cae384
 \end{document}
