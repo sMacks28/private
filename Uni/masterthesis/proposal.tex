@@ -38,9 +38,10 @@
 
 % Bibliography
 \usepackage[backend=biber,style=numeric-comp,sorting=none]{biblatex}
-
+\addbibresource{citations.bib}
 % Text and typesetting utilities
 \usepackage{microtype}
+\microtypesetup{expansion=false}
 \usepackage{enumitem}
 \usepackage{lipsum}
 
@@ -92,6 +93,15 @@
 \section{Introduction}
 
 \clearpage
-\section{Derivation of the Wetterich Equation}
-
+\section{Functional Renormalization Group Approach}
+...
+\subsection{Wetterich Equation}
+In the following section, we will discuss aspects of the functional renormalization group and its central equation, the Wetterich equation.
+For that, we introduce an RG-scale dependent effective action $\Gamma_k[\phi]$, which sets the degree of included quantum fluctuations. 
+In other words, the effective action interpolates between the bare action $S$ and the full quantum action $\Gamma$. With the effective
+action being scale dependent, the full quantum action should be approached in the infrared-limit (IR), i.e. $k\rightarrow 0$, whereas
+the ultraviolet-limit (UV), i.e. $k\rightarrow \Lambda$, corresponds to the bare action $S$, where $\Lambda$ depicts the ultraviolet-cutoff.
+This threshold sets the limit, where larger momenta are assumed to be already integrated out of the theory. 
+\clearpage
+\printbibliography
 \end{document}

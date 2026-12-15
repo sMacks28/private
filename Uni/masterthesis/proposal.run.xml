@@ -79,5 +79,8 @@
     <requires type="dynamic">
       <file>proposal.bcf</file>
     </requires>
+    <requires type="editable">
+      <file>citations.bib</file>
+    </requires>
   </external>
 </requests>

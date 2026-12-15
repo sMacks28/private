@@ -1,19 +1,21 @@
 # Fdb version 4
-["biber proposal"] 0 "proposal.bcf" "proposal.bbl" "proposal" 1797180028.32863 -1
-  "proposal.bcf" 1797180027 106648 2180ef91723c28963946c36796f57547 "pdflatex"
+["biber proposal"] 1797252869.24442 "proposal.bcf" "proposal.bbl" "proposal" 1797254595.83664 0
+  "proposal.bcf" 1797254595 107094 981dba1c585e5e40cac00f83d9b50014 "pdflatex"
   (generated)
   "proposal.bbl"
   "proposal.blg"
   (rewritten before read)
-["pdflatex"] 1797180024.17747 "c:/private/Uni/masterthesis/proposal.tex" "proposal.pdf" "proposal" 1797180028.32985 0
-  "C:/Users/Lenovo/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1797178330 81086 6fddea6b023469843de28035c851ec71 ""
+["pdflatex"] 1797254592.05053 "c:/private/Uni/masterthesis/proposal.tex" "proposal.pdf" "proposal" 1797254595.83778 0
+  "C:/Users/Lenovo/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1797238432 81086 6fddea6b023469843de28035c851ec71 ""
   "C:/Users/Lenovo/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1200.pk" 1709113813 31952 20811428c15ababe78199c3f44ed2f29 ""
+  "C:/Users/Lenovo/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1440.pk" 1708950140 40136 de5d5d2ae0dc1cad93134a60cfa06f8a ""
   "C:/Users/Lenovo/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1728.pk" 1732896848 49100 70792e4bba3baec74c4f5faa010ecf6d ""
   "C:/Users/Lenovo/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx2074.pk" 1797178342 59008 4f1c8ec945a3787f3d7ad052585110fa ""
   "C:/Users/Lenovo/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1200.pk" 1708627835 28440 8721f43b6540e734fe0e29c95221e16f ""
   "C:/Users/Lenovo/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1440.pk" 1708951065 34320 d826b1fe89ea7f01a093296d0b972a21 ""
   "C:/Users/Lenovo/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1746616084 13158124 84b3c8710d34f926d03f5228e863dfd5 ""
   "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ecbx1200.tfm" 993061958 3200 b8d69bc738e5ef3e08cefeef3109ff56 ""
+  "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ecbx1440.tfm" 993061960 3196 0b37fa3083e15c57cfa8c4ff52f2807a ""
   "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ecbx1728.tfm" 993061962 3204 d35cb76836b6cb4ed404dd64a550530d ""
   "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ecbx2074.tfm" 993061964 3208 da5ec29ca7c2f5f55c296dd6713d4a74 ""
   "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ecrm1200.tfm" 993062126 3152 4850ff0163852b7fab34bd55e1197f28 ""
@@ -47,7 +49,11 @@
   "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/tfm/public/cm/cmsy8.tfm" 1136765053 1120 8b7d695260f3cff42e636090a8002094 ""
   "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbsy10.pfb" 1247596666 34793 ae7a3e2775dc0ce90475eeabcb46f9f1 ""
   "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb" 1247596666 32080 340ef9bf63678554ee606688e7b5339d ""
+  "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb" 1247596667 36741 0ee9e374ec3e30da87cdfb0ea3575226 ""
+  "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1247596666 35469 dcf3a5f2fc1862f5952e3ee5eb1d98c4 ""
   "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmib10.pfb" 1247596666 36912 b448ef9ad9d7228ec3c6e71005136d55 ""
+  "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb" 1247596667 32722 d7379af29a190c3f453aba36302ff5a9 ""
+  "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1247596667 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/tex/context/base/mkii/supp-pdf.mkii" 1580390158 71627 94eb9990bed73c364d7f53f960cc8c5b ""
   "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/tex/generic/atbegshi/atbegshi.sty" 1575571100 24708 5584a51a7101caf7e6bbf1fc27d8f7b1 ""
   "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/tex/generic/babel/babel.sty" 1745946142 144126 ec06e01a36d3fc4fabe78cc5e8729858 ""
@@ -267,13 +273,13 @@
   "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/tex/latex/tools/xspace.sty" 1730400552 4545 e3f4de576c914e2000f07f69a891c071 ""
   "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "c:/private/Uni/masterthesis/proposal.tex" 1797180018 1756 da95a85e4d3cb6617d43f60fce884295 ""
-  "proposal.aux" 1797180027 632 fbea723f9e48427447a75ef2ce86bf4a "pdflatex"
-  "proposal.bbl" 1797179271 0 d41d8cd98f00b204e9800998ecf8427e "biber proposal"
-  "proposal.out" 1797180027 338 317503c1e86600177edb998f4ef144db "pdflatex"
-  "proposal.run.xml" 1797180027 2293 23b8179b8b95bf16b51f09610c763f94 "pdflatex"
-  "proposal.tex" 1797180018 1756 da95a85e4d3cb6617d43f60fce884295 ""
-  "proposal.toc" 1797180027 190 f3c1723afed6cb6bf5bfb131465003cd "pdflatex"
+  "c:/private/Uni/masterthesis/proposal.tex" 1797254591 2695 e2d5e1053236b7f8697b75e599351aa7 ""
+  "proposal.aux" 1797254595 762 e1baf7f27b5fce0ff453378e7b1c46a7 "pdflatex"
+  "proposal.bbl" 1797252881 486 ee04f40f768daeed26442158e95aba61 "biber proposal"
+  "proposal.out" 1797254595 510 5648b58d038342021e0fb39b61dd7ce0 "pdflatex"
+  "proposal.run.xml" 1797254595 2373 5f74a1039bd526398175426d369c075e "pdflatex"
+  "proposal.tex" 1797254591 2695 e2d5e1053236b7f8697b75e599351aa7 ""
+  "proposal.toc" 1797254595 279 2e277524f1eb55b52a61f0f61fbfb03a "pdflatex"
   (generated)
   "proposal.aux"
   "proposal.bcf"
